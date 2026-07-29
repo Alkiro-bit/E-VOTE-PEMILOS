@@ -1,0 +1,16 @@
+{
+  "14146": {
+    "nis": "14146",
+    "nama": "Altaf",
+    "kelas": "XII RPL",
+    "role": "voter",
+    "statusVote": false,
+    "candidateVote": 1
+  },
+  
+  "ADM2026": {
+    "username": "ADM2026",
+    "nama": "Admin E-Vote 2026",
+    "role": "admin"
+  }
+}

@@ -22,7 +22,6 @@ keputusan bisnis berada di backend.
 3.  Semua data user berasal dari backend.
 4.  UI harus ringan dan mudah dipahami.
 5.  Komponen dibuat reusable jika dipakai lebih dari satu halaman.
-6.  Semua request API dilakukan melalui folder services.
 
 ### assets
 Logo, background, foto paslon, icon.
@@ -39,18 +38,13 @@ CandidateCard - VoteDialog - Loading
 
 ### pages
 
-User - LoginView - ConfirmIdentityView - VoteView - SuccessView
+User - LoginView - VoteView - SuccessView
 
 Admin - LoginView - DashboardView
 
 ### router
 
 Seluruh konfigurasi Vue Router.
-
-### services
-
-Semua komunikasi Axios. Contoh: - auth.service.js - vote.service.js -
-api.js
 
 ### styles
 
@@ -64,8 +58,7 @@ Helper sederhana seperti formatter atau validator.
 
 # User Flow
 
-Login ↓ Konfirmasi Identitas ↓ Halaman Voting ↓ Popup Konfirmasi ↓ Vote
-Berhasil ↓ Selesai
+Login ↓ Halaman Voting ↓ Popup Konfirmasi ↓ Vote Berhasil ↓ Selesai
 
 ## Halaman Login
 
@@ -75,16 +68,11 @@ Tombol: - Lanjut
 
 Frontend hanya mengirim nomor identitas ke backend.
 
-## Halaman Konfirmasi
-
-Menampilkan: - Nama Lengkap - Kelas (jika ada) - Tombol "Bukan Saya" -
-Tombol "Ya, Lanjut"
-
 ## Halaman Voting
 
 Menampilkan seluruh pasangan calon dalam bentuk card.
 
-Setiap card berisi: - Foto Paslon - Nomor Urut - Nama Ketua - Nama Wakil
+Every card berisi: - Foto Paslon - Nomor Urut - Nama Ketua - Nama Wakil
 
 Klik card membuka dialog konfirmasi vote.
 
@@ -119,9 +107,6 @@ Tidak melakukan validasi bisnis.
 
 ## Coding Rules
 
--   Jangan panggil axios langsung dari page.
--   Gunakan service.
--   Pisahkan UI dan logic.
 -   Gunakan nama file yang konsisten.
 -   Satu page untuk satu route.
 
@@ -130,10 +115,9 @@ Tidak melakukan validasi bisnis.
 1.  Layout dasar
 2.  Global CSS
 3.  Login
-4.  Confirm Identity
-5.  Candidate Card
-6.  Voting Page
-7.  Vote Dialog
-8.  Success Page
-9.  Integrasi API
-10. Testing
+4.  Candidate Card
+5.  Voting Page
+6.  Vote Dialog
+7.  Success Page
+8.  Integrasi API
+9.  Testing
