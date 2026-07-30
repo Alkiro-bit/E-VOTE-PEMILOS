@@ -128,7 +128,7 @@ export default {
         background-color: white;
 
         width: 100%; 
-        max-width: 400px; 
+        max-width: 40vh; 
         box-sizing: border-box;
 
         padding: 30px 20px; 
@@ -146,13 +146,13 @@ export default {
     }
 
     .logo img { 
-        width: 100px; 
+        width: 10vh; 
         height: auto;
     }
 
     .title { 
         font-family: Poppins, sans-serif;
-        font-size: 10px;
+        font-size: 1vh;
 
         display: flex;
         padding: 0;
@@ -170,7 +170,7 @@ export default {
     .title p { 
         margin: 0;
 
-        font-size: 14px;
+        font-size: 1.4vh;
     }
 
 
@@ -183,11 +183,15 @@ export default {
 
     .bar p { 
         margin: 0;
+
+        font-size: 2vh;
     }
 
     .bar input { 
-        height: 46px; 
+        height: 4.6vh; 
         box-sizing: border-box;
+
+        padding: 0 6px;
     }
 
     .login-button { 
