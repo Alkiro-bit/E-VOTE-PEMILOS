@@ -29,7 +29,7 @@ export default {
 
                     if (user.role === 'admin') {
                         alert(`Login Admin Berhasil! Selamat datang, ${user.nama}`);
-                        this.$router.push('/admin');
+                        this.$router.push('/adm');
                     } else if (user.role === 'voter') {
                         alert(`Login Berhasil! Selamat datang, ${user.nama}`);
                         this.$router.push('/vote');

@@ -125,7 +125,7 @@ export default {
         font-family: Poppins, sans-serif;
         color: #444;
         text-align: center;
-        line-height: 1.6;
+        line-height: 1.1;
     }
 
     .popup-btn-vote {

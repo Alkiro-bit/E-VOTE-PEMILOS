@@ -202,7 +202,7 @@ export default {
         font-size: clamp(28px, 10vw, 56px);
         margin: 0;
         line-height: 1.1;
-        color: #1a1a2e;
+        color: #008CFF;
     }
 
     .vote-title p {
