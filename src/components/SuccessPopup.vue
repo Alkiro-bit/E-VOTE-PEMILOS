@@ -82,7 +82,7 @@ export default {
     .popup-title {
         margin: 0;
         font-size: clamp(18px, 5vw, 24px);
-        font-weight: 700;
+        font-weight: 600;
         font-family: Poppins, sans-serif;
         color: #111;
         text-align: center;
@@ -105,7 +105,7 @@ export default {
         border: none;
         border-radius: 8px;
         font-size: clamp(13px, 3.5vw, 16px);
-        font-weight: 700;
+        font-weight: 600;
         font-family: Poppins, sans-serif;
         cursor: pointer;
         letter-spacing: 1px;
