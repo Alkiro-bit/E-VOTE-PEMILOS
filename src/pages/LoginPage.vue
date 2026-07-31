@@ -1,5 +1,49 @@
 <script>
+import axios from 'axios';
 
+export default {
+    name: 'LoginPage',
+    data() {
+        return {
+            nis: ''
+        };
+    },
+    methods: {
+        async login() {
+            const trimmedNis = this.nis.trim();
+            if (!trimmedNis) {
+                alert('Silahkan isi NIS atau ID Admin anda.');
+                return;
+            }
+
+            try {
+                // Ambil data dummy dari public/data/users.json
+                const response = await axios.get('/data/users.json');
+                const users = response.data;
+
+                const user = users[trimmedNis];
+
+                if (user) {
+                    // Simpan data user ke localStorage
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+
+                    if (user.role === 'admin') {
+                        alert(`Login Admin Berhasil! Selamat datang, ${user.nama}`);
+                        this.$router.push('/admin');
+                    } else if (user.role === 'voter') {
+                        alert(`Login Berhasil! Selamat datang, ${user.nama}`);
+                        this.$router.push('/vote');
+                    }
+                } else {
+                    alert('NIS atau ID Admin tidak terdaftar!');
+                }
+            } catch (error) {
+                console.error('Error login:', error);
+                alert('Gagal memproses login, silakan coba lagi.');
+            }
+        }
+    }
+}
 </script> 
 
 <template> 
@@ -21,11 +65,16 @@
 
                     <div class="bar"> 
                         <p>NIS</p>
-                        <input type="text" placeholder="Silahkan isi NIS anda..." />
+                        <input 
+                            v-model="nis" 
+                            type="text" 
+                            placeholder="Silahkan isi NIS anda..." 
+                            @keyup.enter="login"
+                        />
                     </div>
 
                     <div class="login-button"> 
-                        <input type="button" value="LOGIN" />
+                        <input type="button" value="LOGIN" @click="login" />
                     </div>
                 </div>
             </div>
@@ -43,8 +92,11 @@
     #app {
         display: grid; 
         place-items: center;
+        background-color: black;
 
-        background-image: url('../assets/background.jpeg');
+        background-image: 
+            linear-gradient(rgba(0,0,0,0.7)) , 
+            url('../assets/background.jpeg');
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
@@ -52,14 +104,6 @@
         min-height: 100vh;
 
         font-family: Poppins, sans-serif;
-    }
-
-    .app::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.7);
-        z-index: 0;
     }
 
     body { 
@@ -84,7 +128,7 @@
         background-color: white;
 
         width: 100%; 
-        max-width: 400px; 
+        max-width: 40vh; 
         box-sizing: border-box;
 
         padding: 30px 20px; 
@@ -102,13 +146,13 @@
     }
 
     .logo img { 
-        width: 100px; 
+        width: 10vh; 
         height: auto;
     }
 
     .title { 
         font-family: Poppins, sans-serif;
-        font-size: 10px;
+        font-size: 1vh;
 
         display: flex;
         padding: 0;
@@ -126,7 +170,7 @@
     .title p { 
         margin: 0;
 
-        font-size: 14px;
+        font-size: 1.4vh;
     }
 
 
@@ -139,11 +183,15 @@
 
     .bar p { 
         margin: 0;
+
+        font-size: 2vh;
     }
 
     .bar input { 
-        height: 46px; 
+        height: 4.6vh; 
         box-sizing: border-box;
+
+        padding: 0 6px;
     }
 
     .login-button { 
