@@ -12,10 +12,7 @@ export default {
     <div class="main"> 
         <div class="header"> 
             <Header />
-        </div>        
-<!-- jhjghjgjhghj -->
-<!-- jhjghjgjhghj -->
-<!-- jhjghjgjhghj -->
+        </div>
     </div>
 
 </template>
