@@ -32,12 +32,18 @@ export default {
         localStorage.setItem("currentUser", JSON.stringify(user));
 
         if (user.role === "admin") {
+          alert(`Login Admin Berhasil! Selamat datang, ${user.name}`);
           this.$router.push("/admin");
-        } else {
+        } else if (user.role === "student") {
+          alert(`Login Berhasil! Selamat datang, ${user.name}`);
+          this.$router.push("/vote");
+        } else if (user.role === "teacher") {
+          alert(`Login Berhasil! Selamat datang, ${user.name}`);
           this.$router.push("/vote");
         }
-      } finally {
-        this.loading = false;
+      } catch (error) {
+        console.error("Error login:", error);
+        alert("NIS / NIP tidak terdaftar!");
       }
     },
   },
