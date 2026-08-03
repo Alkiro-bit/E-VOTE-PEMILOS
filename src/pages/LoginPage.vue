@@ -31,14 +31,10 @@ export default {
 
         localStorage.setItem("currentUser", JSON.stringify(user));
 
-        alert(`Selamat datang ${user.name}`);
-
-        this.$router.push("/vote");
-      } catch (error) {
-        if (error.response) {
-          alert(error.response.data.message);
+        if (user.role === "admin") {
+          this.$router.push("/admin");
         } else {
-          alert("Server tidak dapat dihubungi.");
+          this.$router.push("/vote");
         }
       } finally {
         this.loading = false;
