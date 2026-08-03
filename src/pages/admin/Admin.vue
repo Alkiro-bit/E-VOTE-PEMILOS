@@ -4,6 +4,29 @@ import Header from '../../components/Header.vue'
 export default {
   components: {
     Header
+  },
+
+  data() {
+    return {
+      paslon: [],
+      suara: {
+        1: 666,
+        2: 480,
+        3: 350,
+        4: 249
+      }
+    }
+  },
+
+  mounted() {
+    fetch('/data/paslon.json')
+      .then(res => res.json())
+      .then(data => {
+        this.paslon = data
+      })
+      .catch(err => {
+        console.error('Gagal memuat data paslon:', err)
+      })
   }
 }
 </script> 
@@ -19,19 +42,19 @@ export default {
 
             <div class="cards"> 
 
-                <div class="card_01"> 
+                <div v-for="item in paslon" :key="item.id" class="card_01"> 
                     <div class="title"> 
-                        <h1>01</h1>
-                        <p>Nazril Alfarizi & Meylani</p>
+                        <h1>{{ item.nomor }}</h1>
+                        <p>{{ item.nama }}</p>
                     </div>
 
                     <div class="paslon-photo">
-                        <img src="../../assets/fotopaslon.png">
+                        <img :src="item.foto">
                     </div>
 
                     <div class="stats"> 
                         <div class="vote-desc"> 
-                            <h1>666</h1>
+                            <h1>{{ suara[item.id] }}</h1>
                             <p>Total Banyak Suara</p> 
                         </div>
 
@@ -40,18 +63,6 @@ export default {
                         </div> 
                     </div> 
 
-                </div>
-                
-                <div class="card_02"> 
-                    
-                </div>
-
-                <div class="card_03"> 
-                    
-                </div>
-
-                <div class="card_04"> 
-                    
                 </div>
             </div> 
         </div>
@@ -91,7 +102,7 @@ export default {
 
     .card_01 {
         width: 100%;
-        max-width: clamp(260px, 85vw, 480px);
+        max-width: clamp(195px, 63.75vw, 360px);
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -198,5 +209,32 @@ export default {
         .icon { 
             padding: 0 30px 0 0;
         }
+
+    .cards {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: stretch;
+        gap: clamp(14px, 3vw, 24px);
+        box-sizing: border-box;
+    }
+
+    .card_01 {
+        flex: 1 1 165px;
+    }
+
+    @media (max-width: 768px) {
+        .card_01 {
+            flex: 1 1 42%;
+            min-width: 0;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .card_01 {
+            flex: 1 1 100%;
+        }
+    }
 
 </style>
