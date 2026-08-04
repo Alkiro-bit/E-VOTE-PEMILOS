@@ -31,17 +31,19 @@ export default {
 
         localStorage.setItem("currentUser", JSON.stringify(user));
 
-        alert(`Selamat datang ${user.name}`);
-
-        this.$router.push("/vote");
-      } catch (error) {
-        if (error.response) {
-          alert(error.response.data.message);
-        } else {
-          alert("Server tidak dapat dihubungi.");
+        if (user.role === "admin") {
+          alert(`Login Admin Berhasil! Selamat datang, ${user.name}`);
+          this.$router.push("/admin");
+        } else if (user.role === "student") {
+          alert(`Login Berhasil! Selamat datang, ${user.name}`);
+          this.$router.push("/vote");
+        } else if (user.role === "teacher") {
+          alert(`Login Berhasil! Selamat datang, ${user.name}`);
+          this.$router.push("/vote");
         }
-      } finally {
-        this.loading = false;
+      } catch (error) {
+        console.error("Error login:", error);
+        alert("NIS / NIP tidak terdaftar!");
       }
     },
   },
