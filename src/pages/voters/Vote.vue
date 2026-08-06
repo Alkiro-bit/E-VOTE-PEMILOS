@@ -84,6 +84,19 @@ export default {
 
         <div class="body">
 
+            <!-- Pagination -->
+            <div class="pagination">
+                <button
+                    v-for="(paslon, index) in paslonList"
+                    :key="paslon.id"
+                    class="page-btn"
+                    :class="{ active: currentIndex === index }"
+                    @click.stop="goToPage(index)"
+                >
+                    {{ index + 1 }}
+                </button>
+            </div>
+
             <!-- Card paslon (klik untuk vote) -->
             <div class="card" @click="openWarningPopup">
 
@@ -98,18 +111,10 @@ export default {
 
             </div>
 
-            <!-- Pagination -->
-            <div class="pagination">
-                <button
-                    v-for="(paslon, index) in paslonList"
-                    :key="paslon.id"
-                    class="page-btn"
-                    :class="{ active: currentIndex === index }"
-                    @click.stop="goToPage(index)"
-                >
-                    {{ index + 1 }}
-                </button>
+            <div class="vote-button"> 
+                <button class="vote-btn" @click="openWarningPopup">VOTE</button>
             </div>
+
 
         </div>
 
@@ -157,7 +162,7 @@ export default {
         justify-content: center;
         align-items: center;
         padding: clamp(12px, 3vw, 32px);
-        gap: clamp(14px, 3vw, 24px);
+        gap: clamp(10px, 2.7917vw, 20px);
     }
 
     /* ── Card (tidak ada perubahan desain) ─────────────── */
@@ -265,6 +270,42 @@ export default {
         color: #ffffff;
     }
 
+    /* ────────────── VOTE BUTTON ──────────────────────*/ 
+
+    .vote-button { 
+        width: 100%;
+        height: 50px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Vote button styling */
+    .vote-btn {
+        background-color: #28a745;
+        color: #ffffff;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        font-size: clamp(14px, 3.5vw, 18px);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.15s ease;
+
+        width: 100%;
+        max-width: clamp(260px, 85vw, 480px);
+        height: 50px;
+    }
+
+    .vote-btn:hover {
+        background-color: #218838;
+    }
+
+    .vote-btn:active {
+        transform: scale(0.98);
+    }
+
     /* ── Breakpoints ─────────────────────────────────────── */
 
     /* HP sangat kecil (< 360px) */
@@ -273,7 +314,8 @@ export default {
             padding: 10px 8px;
         }
 
-        .card {
+        .card,
+        .vote-btn {
             max-width: 100%;
             border-radius: 8px;
         }
@@ -291,7 +333,8 @@ export default {
 
     /* HP kecil – medium (360px – 480px) */
     @media (min-width: 360px) and (max-width: 480px) {
-        .card {
+        .card,
+        .vote-btn {
             max-width: 92%;
         }
 
@@ -308,7 +351,8 @@ export default {
 
     /* HP besar / phablet (481px – 768px) */
     @media (min-width: 481px) and (max-width: 768px) {
-        .card {
+        .card,
+        .vote-btn {
             max-width: 75%;
         }
 
@@ -325,7 +369,8 @@ export default {
 
     /* Tablet portrait (769px – 1024px) */
     @media (min-width: 769px) and (max-width: 1024px) {
-        .card {
+        .card,
+        .vote-btn {
             max-width: 55%;
         }
 
@@ -342,7 +387,8 @@ export default {
 
     /* Desktop (> 1024px) */
     @media (min-width: 1025px) {
-        .card {
+        .card,
+        .vote-btn {
             max-width: 420px;
         }
 
