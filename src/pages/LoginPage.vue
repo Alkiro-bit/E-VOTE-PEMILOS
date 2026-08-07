@@ -1,13 +1,19 @@
 <script>
 import axios from "axios";
+import Voted from "../components/Voted.vue";
 
 export default {
   name: "LoginPage",
+
+  components: {
+    Voted,
+  },
 
   data() {
     return {
       voterCode: "",
       loading: false,
+      showVotedPopup: false,
     };
   },
 
@@ -29,6 +35,11 @@ export default {
 
         const user = response.data.user;
 
+        if (user.has_voted) {
+          this.showVotedPopup = true;
+          return;
+        }
+
         localStorage.setItem("currentUser", JSON.stringify(user));
 
         if (user.role === "admin") {
@@ -45,6 +56,11 @@ export default {
         console.error("Error login:", error);
         alert("NIS / NIP tidak terdaftar!");
       }
+    },
+
+    handleVotedClosed() {
+      this.showVotedPopup = false;
+      this.$router.push("/");
     },
   },
 };
@@ -83,6 +99,8 @@ export default {
     </div>
 
     <div class="background-overlay"></div>
+
+    <Voted v-if="showVotedPopup" @close="handleVotedClosed" />
   </div>
 </template>
 
