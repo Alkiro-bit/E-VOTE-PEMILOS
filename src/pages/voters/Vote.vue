@@ -130,8 +130,8 @@ export default {
 
         <div class="paslon-photo">
           <img
-            :src="activePaslon.photo"
-            :alt="'Foto Paslon ' + activePaslon.nomor"
+            :src="`http://127.0.0.1:8000/${activePaslon.photo}`"
+            :alt="'Foto Paslon ' + activePaslon.number"
           />
         </div>
       </div>

@@ -42,7 +42,7 @@ export default {
           </div>
 
           <div class="paslon-photo">
-            <img :src="`http://127.0.0.1:8000/candidates/fotopaslon.png`">
+            <img :src="`http://127.0.0.1:8000/${item.photo}`">
           </div>
 
           <div class="stats">
