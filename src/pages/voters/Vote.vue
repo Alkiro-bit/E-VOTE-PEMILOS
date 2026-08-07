@@ -122,7 +122,7 @@ export default {
       </div>
 
       <!-- Card paslon (klik untuk vote) -->
-      <div class="card" @click="openWarningPopup">
+      <div class="card">
         <div class="vote-title">
           <h1>{{ activePaslon.number }}</h1>
           <p>{{ activePaslon.name }}</p>
@@ -195,7 +195,6 @@ export default {
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-  cursor: pointer;
   transition:
     transform 0.15s ease,
     box-shadow 0.15s ease;
