@@ -3,18 +3,18 @@
         "id": 1,
         "nomor": "01",
         "nama": "Nazril Alfarizi & Meylani",
-        "foto": "/fotopaslon.png"
+        "foto": "fotopaslon.png"
     },
     {
         "id": 2,
         "nomor": "02",
         "nama": "Afgan Ramadhan & Farhan",
-        "foto": "/fotopaslon.png"
+        "foto": "fotopaslon.png"
     },
     {
         "id": 3,
         "nomor": "03",
         "nama": "Noviana Zahra & Fadlan Zikram",
-        "foto": "/fotopaslon.png"
+        "foto": "fotopaslon.png"
     }
 ]
