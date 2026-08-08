@@ -1,12 +1,16 @@
 <script>
 import axios from "axios";
 import Voted from "../components/Voted.vue";
+import LoginSuccess from "../components/LoginSuccess.vue";
+import LoginFail from "../components/LoginFail.vue";
 
 export default {
   name: "LoginPage",
 
   components: {
     Voted,
+    LoginSuccess,
+    LoginFail,
   },
 
   data() {
@@ -14,6 +18,10 @@ export default {
       voterCode: "",
       loading: false,
       showVotedPopup: false,
+      showLoginSuccess: false,
+      showLoginFail: false,
+      userName: "",
+      failMessage: "",
     };
   },
 
@@ -41,26 +49,39 @@ export default {
         }
 
         localStorage.setItem("currentUser", JSON.stringify(user));
-
-        if (user.role === "admin") {
-          alert(`Login Admin Berhasil! Selamat datang, ${user.name}`);
-          this.$router.push("/admin");
-        } else if (user.role === "student") {
-          alert(`Login Berhasil! Selamat datang, ${user.name}`);
-          this.$router.push("/vote");
-        } else if (user.role === "teacher") {
-          alert(`Login Berhasil! Selamat datang, ${user.name}`);
-          this.$router.push("/vote");
-        }
+        this.userName = user.name;
+        this.showLoginSuccess = true;
       } catch (error) {
         console.error("Error login:", error);
-        alert("NIS / NIP tidak terdaftar!");
+        this.failMessage = error.response?.data?.message || "";
+        this.showLoginFail = true;
       }
     },
 
     handleVotedClosed() {
       this.showVotedPopup = false;
       this.$router.push("/");
+    },
+
+    handleLoginSuccessClosed() {
+      this.showLoginSuccess = false;
+
+      const user = JSON.parse(localStorage.getItem("currentUser"));
+
+      if (!user) {
+        this.$router.push("/");
+        return;
+      }
+
+      if (user.role === "admin") {
+        this.$router.push("/admin");
+      } else if (user.role === "student" || user.role === "teacher") {
+        this.$router.push("/vote");
+      }
+    },
+
+    handleLoginFailClosed() {
+      this.showLoginFail = false;
     },
   },
 };
@@ -101,6 +122,8 @@ export default {
     <div class="background-overlay"></div>
 
     <Voted v-if="showVotedPopup" @close="handleVotedClosed" />
+    <LoginSuccess v-if="showLoginSuccess" :user-name="userName" @close="handleLoginSuccessClosed" />
+    <LoginFail v-if="showLoginFail" :message="failMessage" @close="handleLoginFailClosed" />
   </div>
 </template>
 
@@ -111,7 +134,7 @@ export default {
   background-color: black;
 
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.7)), url("../assets/background.jpeg");
+    linear-gradient(rgba(0, 0, 0, 0.7)), url("../assets/background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
