@@ -13,6 +13,20 @@ export default {
     };
   },
 
+  computed: {
+    maxVotes() {
+      if (!this.paslon || this.paslon.length === 0) return 0;
+      return Math.max(...this.paslon.map((item) => Number(item.total_vote) || 0));
+    },
+  },
+
+  methods: {
+    isHighestVote(totalVote) {
+      const vote = Number(totalVote) || 0;
+      return vote === this.maxVotes && this.maxVotes > 0;
+    },
+  },
+
   async mounted() {
     try {
       const response = await axios.get(
@@ -47,12 +61,14 @@ export default {
 
           <div class="stats">
             <div class="vote-desc">
-              <h1>{{ item.total_vote }}</h1>
+              <h1 :class="{ 'is-highest': isHighestVote(item.total_vote) }">
+                {{ item.total_vote }}
+              </h1>
               <p>Total Banyak Suara</p>
             </div>
 
             <div class="icon">
-              <img src="../../assets/icons/vote.png" />
+              <img src="../../assets/icons/vote.svg" />
             </div>
           </div>
         </div>
@@ -180,9 +196,13 @@ export default {
   font-size: 48px;
   margin: 0;
   line-height: 1.1;
-  color: #26ff00;
+  color: #000000;
 }
 
+.vote-desc h1.is-highest {
+  color: #22e000;
+}
+  
 .vote-desc p {
   margin: 0;
   font-size: clamp(11px, 3.5vw, 18px);

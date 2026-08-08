@@ -1,5 +1,5 @@
 <script>
-import warningIcon from '../assets/icons/warning.png'
+import greenWarning from '../assets/icons/green_warning.svg'
 
 export default {
     name: 'WarningPopup',
@@ -12,7 +12,7 @@ export default {
     emits: ['close', 'confirm'],
     data() {
         return {
-            warningIcon,
+            greenWarning,
         }
     },
     methods: {
@@ -35,7 +35,7 @@ export default {
 
             <!-- Ikon warning -->
             <div class="popup-icon">
-                <img :src="warningIcon" alt="Warning" />
+                <img :src="greenWarning" alt="Warning" />
             </div>
 
             <!-- Judul -->
