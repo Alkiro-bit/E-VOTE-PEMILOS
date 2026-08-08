@@ -1,12 +1,12 @@
 <script>
-import warningIcon from '../assets/icons/warning.png'
+import blueWarning from '../assets/icons/blue_warning.svg'
 
 export default {
     name: 'Voted',
     emits: ['close'],
     data() {
         return {
-            warningIcon,
+            blueWarning,
         }
     },
     methods: {
@@ -23,7 +23,7 @@ export default {
 
             <!-- Ikon centang -->
             <div class="popup-icon">
-                <img :src="warningIcon" alt="Peringatan" />
+                <img :src="blueWarning" alt="Peringatan" />
             </div>
 
             <!-- Judul -->

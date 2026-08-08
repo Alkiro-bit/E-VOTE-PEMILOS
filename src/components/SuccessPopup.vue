@@ -1,12 +1,12 @@
 <script>
-import checklistIcon from '../assets/icons/checklist.png'
+import checkIcon from '../assets/icons/check.svg'
 
 export default {
     name: 'SuccessPopup',
     emits: ['close'],
     data() {
         return {
-            checklistIcon,
+            checkIcon,
         }
     },
     methods: {
@@ -23,7 +23,7 @@ export default {
 
             <!-- Ikon centang -->
             <div class="popup-icon">
-                <img :src="checklistIcon" alt="Berhasil" />
+                <img :src="checkIcon" alt="Berhasil" />
             </div>
 
             <!-- Judul -->
