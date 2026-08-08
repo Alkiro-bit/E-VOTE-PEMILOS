@@ -38,7 +38,7 @@ export default {
 
                 <!-- Pesan -->
                 <p class="popup-message">
-                Login berhasil, selamat memilih! 
+                Login berhasil, selamat datang! 
                 </p>
             </div>
 
