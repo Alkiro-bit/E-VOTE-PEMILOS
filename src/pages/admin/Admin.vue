@@ -13,20 +13,6 @@ export default {
     };
   },
 
-  computed: {
-    maxVotes() {
-      if (!this.paslon || this.paslon.length === 0) return 0;
-      return Math.max(...this.paslon.map((item) => Number(item.total_vote) || 0));
-    },
-  },
-
-  methods: {
-    isHighestVote(totalVote) {
-      const vote = Number(totalVote) || 0;
-      return vote === this.maxVotes && this.maxVotes > 0;
-    },
-  },
-
   async mounted() {
     try {
       const response = await axios.get(
@@ -35,41 +21,80 @@ export default {
 
       this.paslon = response.data;
     } catch (error) {
-      console.error(error);
+      console.error("Gagal mengambil data dashboard:", error);
     }
+  },
+
+  methods: {
+    // Export seluruh data voting ke Excel
+    exportVotes() {
+      window.location.href = "http://127.0.0.1:8000/api/admin/export-votes";
+    },
+
+    // Menentukan kandidat dengan suara tertinggi
+    isHighestVote(totalVote) {
+      if (!this.paslon.length) {
+        return false;
+      }
+
+      const highest = Math.max(
+        ...this.paslon.map((item) => Number(item.total_vote)),
+      );
+
+      return Number(totalVote) === highest;
+    },
   },
 };
 </script>
 
 <template>
   <div class="main">
+    <!-- HEADER -->
     <div class="header">
       <Header />
     </div>
 
+    <!-- BODY -->
     <div class="body">
       <div class="cards">
         <div v-for="item in paslon" :key="item.id" class="card_01">
+          <!-- NAMA PASLON -->
           <div class="title">
             <h1>{{ item.number }}</h1>
             <p>{{ item.name }}</p>
           </div>
 
+          <!-- FOTO PASLON -->
           <div class="paslon-photo">
-            <img :src="`http://127.0.0.1:8000/${item.photo}`">
+            <img
+              :src="`http://127.0.0.1:8000/${item.photo}`"
+              :alt="item.name"
+            />
           </div>
 
+          <!-- STATISTIK -->
           <div class="stats">
             <div class="vote-desc">
-              <h1 :class="{ 'is-highest': isHighestVote(item.total_vote) }">
+              <h1
+                :class="{
+                  'is-highest': isHighestVote(item.total_vote),
+                }"
+              >
                 {{ item.total_vote }}
               </h1>
+
               <p>Total Banyak Suara</p>
             </div>
 
-            <div class="icon">
-              <img src="../../assets/icons/vote.svg" />
-            </div>
+            <!-- EXPORT EXCEL -->
+            <button
+              type="button"
+              class="icon"
+              @click.stop="exportVotes"
+              title="Export data voting"
+            >
+              <img src="../../assets/icons/vote.svg" alt="Export Excel" />
+            </button>
           </div>
         </div>
       </div>
@@ -202,7 +227,7 @@ export default {
 .vote-desc h1.is-highest {
   color: #22e000;
 }
-  
+
 .vote-desc p {
   margin: 0;
   font-size: clamp(11px, 3.5vw, 18px);
@@ -215,6 +240,31 @@ export default {
 
 .icon {
   padding: 0 30px 0 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.icon img {
+  width: 32px;
+  height: 32px;
+  display: block;
+
+  transition: transform 0.2s ease;
+}
+
+.icon:hover img {
+  transform: scale(1.1);
+}
+
+.icon:active img {
+  transform: scale(0.95);
 }
 
 .cards {
