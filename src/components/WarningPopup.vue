@@ -8,6 +8,10 @@ export default {
             type: Object,
             default: null,
         },
+        isLoading: {
+            type: Boolean,
+            default: false,
+        }
     },
     emits: ['close', 'confirm'],
     data() {
@@ -48,7 +52,14 @@ export default {
             </p>
 
             <!-- Tombol VOTE -->
-            <button class="popup-btn-vote" @click="onConfirm">VOTE</button>
+            <button 
+                class="popup-btn-vote" 
+                :disabled="isLoading"
+                :class="{ 'is-loading': isLoading }"
+                @click="onConfirm"
+            >
+                {{ isLoading ? 'MEMPROSES...' : 'VOTE' }}
+            </button>
 
         </div>
     </div>
@@ -143,8 +154,17 @@ export default {
         transition: background-color 0.2s ease;
     }
 
-    .popup-btn-vote:hover {
+    .popup-btn-vote:hover:not(:disabled) {
         background-color: #218838;
+    }
+
+    .popup-btn-vote:disabled {
+        background-color: #6c757d;
+        cursor: not-allowed;
+    }
+    
+    .is-loading {
+        opacity: 0.8;
     }
 
     @media (max-width: 359px) {
