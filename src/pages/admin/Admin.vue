@@ -233,7 +233,7 @@ export default {
   font-size: clamp(11px, 3.5vw, 18px);
   font-weight: 500;
   text-align: center;
-  color: #9d9b9b;
+  color: #050505;
   word-break: break-word;
   line-height: 1.4;
 }
