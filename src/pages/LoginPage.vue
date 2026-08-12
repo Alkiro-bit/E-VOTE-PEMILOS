@@ -3,6 +3,7 @@ import axios from "axios";
 import Voted from "../components/Voted.vue";
 import LoginSuccess from "../components/LoginSuccess.vue";
 import LoginFail from "../components/LoginFail.vue";
+import LoginUndefined from "../components/LoginUndefined.vue";
 
 export default {
   name: "LoginPage",
@@ -11,6 +12,7 @@ export default {
     Voted,
     LoginSuccess,
     LoginFail,
+    LoginUndefined,
   },
 
   data() {
@@ -20,6 +22,7 @@ export default {
       showVotedPopup: false,
       showLoginSuccess: false,
       showLoginFail: false,
+      showLoginUndefined: false,
       userName: "",
       failMessage: "",
     };
@@ -30,7 +33,7 @@ export default {
       const trimmedVoterCode = this.voterCode.trim();
 
       if (!trimmedVoterCode) {
-        alert("Silakan isi NIS atau NIP.");
+        this.showLoginUndefined = true;
         return;
       }
 
@@ -83,6 +86,10 @@ export default {
     handleLoginFailClosed() {
       this.showLoginFail = false;
     },
+
+    handleLoginUndefinedClosed() {
+      this.showLoginUndefined = false;
+    },
   },
 };
 </script>
@@ -124,6 +131,7 @@ export default {
     <Voted v-if="showVotedPopup" @close="handleVotedClosed" />
     <LoginSuccess v-if="showLoginSuccess" :user-name="userName" @close="handleLoginSuccessClosed" />
     <LoginFail v-if="showLoginFail" :message="failMessage" @close="handleLoginFailClosed" />
+    <LoginUndefined v-if="showLoginUndefined" @close="handleLoginUndefinedClosed" />
   </div>
 </template>
 

@@ -10,22 +10,58 @@ export default {
   data() {
     return {
       paslon: [],
+      pollingIntervalId: null,
+      isFetchingDashboard: false,
     };
   },
 
   async mounted() {
-    try {
-      const response = await axios.get(
-        "http://127.0.0.1:8000/api/admin/dashboard",
-      );
+    await this.fetchDashboard();
+    this.startPolling();
+  },
 
-      this.paslon = response.data;
-    } catch (error) {
-      console.error("Gagal mengambil data dashboard:", error);
-    }
+  beforeUnmount() {
+    this.stopPolling();
   },
 
   methods: {
+    async fetchDashboard() {
+      if (this.isFetchingDashboard) {
+        return;
+      }
+
+      this.isFetchingDashboard = true;
+
+      try {
+        const response = await axios.get(
+          "http://127.0.0.1:8000/api/admin/dashboard",
+        );
+
+        this.paslon = response.data;
+      } catch (error) {
+        console.error("Gagal mengambil data dashboard:", error);
+      } finally {
+        this.isFetchingDashboard = false;
+      }
+    },
+
+    startPolling() {
+      this.stopPolling();
+
+      this.pollingIntervalId = setInterval(() => {
+        this.fetchDashboard();
+      }, 3000);
+    },
+
+    stopPolling() {
+      if (!this.pollingIntervalId) {
+        return;
+      }
+
+      clearInterval(this.pollingIntervalId);
+      this.pollingIntervalId = null;
+    },
+
     // Export seluruh data voting ke Excel
     exportVotes() {
       window.location.href = "http://127.0.0.1:8000/api/admin/export-votes";
