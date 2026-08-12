@@ -18,6 +18,7 @@ export default {
             // Data paslon — diisi oleh mounted() via fetch
             // Nanti tinggal ganti URL fetch ke endpoint API sesungguhnya
             paslonList: [],
+            isLoading: true,
 
             // Index paslon yang sedang ditampilkan (0-based)
             currentIndex: 0,
@@ -25,6 +26,7 @@ export default {
             // State popup
             showWarningPopup: false,
             showSuccessPopup: false,
+            isVoting: false,
         }
     },
 
@@ -35,6 +37,8 @@ export default {
     } catch (error) {
         console.error(error);
         alert("Gagal mengambil data kandidat.");
+    } finally {
+        this.isLoading = false;
     }
 },
 
@@ -64,32 +68,31 @@ export default {
 
         // User klik VOTE di Warning Popup → tampilkan Success Popup
         async onVoteConfirmed() {
+            if (this.isVoting) return;
+            this.isVoting = true;
 
-    try {
+            try {
+                const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
-        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+                await axios.post("http://127.0.0.1:8000/api/vote", {
+                    voter_id: currentUser.id,
+                    candidate_id: this.activePaslon.id
+                });
 
-        await axios.post("http://127.0.0.1:8000/api/vote", {
-            voter_id: currentUser.id,
-            candidate_id: this.activePaslon.id
+                this.showWarningPopup = false;
+                this.showSuccessPopup = true;
 
-        });
-
-        this.showWarningPopup = false;
-        this.showSuccessPopup = true;
-
-    } catch (error) {
-        this.showWarningPopup = false;
-        if (error.response) {
-            alert(error.response.data.message);
-        } else {
-            alert("Server tidak dapat dihubungi.");
-
-        }
-
-    }
-
-},
+            } catch (error) {
+                this.showWarningPopup = false;
+                if (error.response) {
+                    alert(error.response.data.message);
+                } else {
+                    alert("Server tidak dapat dihubungi.");
+                }
+            } finally {
+                this.isVoting = false;
+            }
+        },
 
         // User klik TUTUP di Success Popup → logout & redirect ke login
         onSuccessClosed() {
@@ -108,8 +111,18 @@ export default {
     </div>
 
     <div class="body">
-      <!-- Pagination -->
-      <div class="pagination">
+      <div v-if="isLoading" class="loading-state">
+        <div class="modern-loader">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <p>Menyiapkan bilik suara...</p>
+      </div>
+
+      <template v-else>
+        <!-- Pagination -->
+        <div class="pagination">
         <button
           v-for="(paslon, index) in paslonList"
           :key="paslon.id"
@@ -136,15 +149,17 @@ export default {
         </div>
       </div>
 
-      <div class="vote-button">
-        <button class="vote-btn" @click="openWarningPopup">VOTE</button>
-      </div>
+        <div class="vote-button">
+          <button class="vote-btn" @click="openWarningPopup">VOTE</button>
+        </div>
+      </template>
     </div>
 
     <!-- Warning Popup -->
     <WarningPopup
       v-if="showWarningPopup"
       :paslon="activePaslon"
+      :is-loading="isVoting"
       @close="closeWarningPopup"
       @confirm="onVoteConfirmed"
     />
@@ -180,6 +195,54 @@ export default {
   align-items: center;
   padding: clamp(12px, 3vw, 32px);
   gap: clamp(10px, 2.7917vw, 20px);
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  gap: 20px;
+}
+
+.modern-loader {
+  display: flex;
+  gap: 10px;
+}
+
+.modern-loader .dot {
+  width: 18px;
+  height: 18px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.modern-loader .dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.modern-loader .dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+.loading-state p {
+  font-size: clamp(16px, 4vw, 24px);
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  margin: 0;
 }
 
 /* ── Card (tidak ada perubahan desain) ─────────────── */
